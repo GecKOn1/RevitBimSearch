@@ -1,0 +1,81 @@
+<Window x:Class="RevitBimSearch.UI.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BIM Search — Settings"
+        Width="550" Height="520"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F5F5">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Download Location -->
+                <TextBlock Text="Download Settings" FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
+
+                <TextBlock Text="Download Folder:" FontSize="12" Margin="0,0,0,4"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="DownloadFolderBox" Grid.Column="0" Padding="6,4" FontSize="12"/>
+                    <Button Grid.Column="1" Content="Browse..." Click="BrowseFolder_Click"
+                            Padding="10,4" Margin="6,0,0,0" FontSize="12"/>
+                </Grid>
+
+                <CheckBox x:Name="AutoLoadCheckBox" Content="Automatically load family into Revit after download"
+                          Margin="0,12,0,0" FontSize="12"/>
+                <CheckBox x:Name="OrganizeByCategoryCheckBox" Content="Organize downloads by category"
+                          Margin="0,8,0,0" FontSize="12"/>
+                <CheckBox x:Name="OrganizeByManufacturerCheckBox" Content="Organize downloads by manufacturer"
+                          Margin="0,8,0,0" FontSize="12"/>
+
+                <!-- Preferred Format -->
+                <TextBlock Text="Preferred File Format:" FontSize="12" Margin="0,16,0,4"/>
+                <ComboBox x:Name="FormatCombo" Width="120" HorizontalAlignment="Left" FontSize="12" Padding="6,4">
+                    <ComboBoxItem Content="rfa" IsSelected="True"/>
+                    <ComboBoxItem Content="rvt"/>
+                    <ComboBoxItem Content="ifc"/>
+                    <ComboBoxItem Content="dwg"/>
+                </ComboBox>
+
+                <!-- BIMobject API -->
+                <TextBlock Text="BIMobject API Credentials" FontSize="15" FontWeight="Bold" Margin="0,24,0,4"/>
+                <TextBlock Text="Register at developer.bimobject.com to get API credentials."
+                           FontSize="11" Foreground="#757575" Margin="0,0,0,12"/>
+
+                <TextBlock Text="Client ID:" FontSize="12" Margin="0,0,0,4"/>
+                <TextBox x:Name="ClientIdBox" Padding="6,4" FontSize="12"/>
+
+                <TextBlock Text="Client Secret:" FontSize="12" Margin="0,8,0,4"/>
+                <PasswordBox x:Name="ClientSecretBox" Padding="6,4" FontSize="12"/>
+
+                <!-- Custom Library Paths -->
+                <TextBlock Text="Custom Library Paths" FontSize="15" FontWeight="Bold" Margin="0,24,0,4"/>
+                <TextBlock Text="Add local folders to search for existing .rfa files."
+                           FontSize="11" Foreground="#757575" Margin="0,0,0,8"/>
+
+                <ListBox x:Name="LibraryPathsList" Height="90" FontSize="12" Margin="0,0,0,4"/>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Add Path..." Click="AddLibraryPath_Click" Padding="10,4" FontSize="12"/>
+                    <Button Content="Remove Selected" Click="RemoveLibraryPath_Click"
+                            Padding="10,4" Margin="6,0,0,0" FontSize="12"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Save" Click="SaveButton_Click" Padding="20,8" FontSize="13"
+                    Background="#2196F3" Foreground="White" BorderThickness="0" Cursor="Hand"/>
+            <Button Content="Cancel" Click="CancelButton_Click" Padding="20,8" FontSize="13"
+                    Margin="8,0,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>
